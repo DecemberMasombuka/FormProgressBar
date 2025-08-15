@@ -1,0 +1,19 @@
+._progressBar {
+    width: 100%;
+    height: 20px;
+    background-color: #3d550c;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+}
+
+
+._labelDiv{
+   
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #ff0707;
+    margin-top:5px;
+}

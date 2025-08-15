@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="formProgressNS" constructor="formProgressBar" version="0.0.1" display-name-key="formProgressBar" description-key="formProgressBar description" control-type="standard" >
+    <!--external-service-usage node declares whether this 3rd party PCF control is using external service or not, if yes, this control will be considered as premium and please also add the external domain it is using.
+    If it is not using any external service, please set the enabled="false" and DO NOT add any domain below. The "enabled" will be false by default.
+    Example1:
+      <external-service-usage enabled="true">
+        <domain>www.Microsoft.com</domain>
+      </external-service-usage>
+    Example2:
+      <external-service-usage enabled="false">
+      </external-service-usage>
+    -->
+    <external-service-usage enabled="false">
+      <!--UNCOMMENT TO ADD EXTERNAL DOMAINS
+      <domain></domain>
+      <domain></domain>
+      -->
+    </external-service-usage>
+    <!-- property node identifies a specific, configurable piece of data that the control expects from CDS -->
+<!--     <property name="sampleProperty" display-name-key="Property_Display_Key" description-key="Property_Desc_Key" of-type="SingleLine.Text" usage="bound" required="true" />
+ -->
+     <!-- progress Bar properties -->
+    <property name="progressValue" display-name-key="Progress Value" description-key="The numerical value for the progress bar." of-type="SingleLine.Text" usage="bound" required="true" />
+
+    <property name="barColor" display-name-key="bar Color" description-key="the color of the progress bar" of-type="SingleLine.Text" usage="input" required="false" />
+    
+    <property name="label" display-name-key="label" description-key="the label displayed next to the progress bar" of-type="SingleLine.Text" usage="input" required="false"/>
+     
+
+     
+     <!-- Fields to be used in the form -->
+    
+    <property name="dms_FirstNames" display-name-key="First Name" description-key="The first name of the user." of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="dms_LastName" display-name-key="Last Name" description-key="The last name of the user." of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="cr672_BirthDate" display-name-key="Date of Birth" description-key="The date of birth for the user." of-type="DateAndTime.DateOnly" usage="bound" required="true" />
+
+    <property name="cr672_PrimaryEmail" display-name-key="Email" description-key="The email address of the user." of-type="SingleLine.Email" usage="bound" required="true" />
+    <property name="cr672_CurrentAddressLine1" display-name-key="Address Line1" description-key="The Address Line 1 of the user." of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="cr672_CurrentAddressLine2" display-name-key="Address Line2" description-key="The Address Line 2 of the user." of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="cr672_CurrentCity" display-name-key="City" description-key="The city of the user." of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="cr672_PreviousCity" display-name-key="Previous City" description-key="The Previous city of the user." of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="cr672_CurrentPostalCode" display-name-key="Postal Code" description-key="The postal code of the user." of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="cr672_MobileNumber" display-name-key="Phone Number" description-key="The Phone Number of the user." of-type="SingleLine.Phone" usage="bound" required="true" />
+    <property name="dms_AlternativeMobileNumber" display-name-key="Alternative mobile Number" description-key="The Home Phone Number of the user." of-type="SingleLine.Phone" usage="bound" required="true" />
+    <property name="cr672_HighestQualification" display-name-key="Highest Qualification" description-key="The Highest Qualification of the user." of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="cr672_InstitutionName" display-name-key="Institution Name" description-key="The Institution Name of the user." of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="cr672_TotalWorkExperienceYears" display-name-key="Years Of Experience" description-key="Years Of Experience of the user." of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="cr672_LinkedInURL" display-name-key="LinkedIn Profile" description-key="The LinkedIn Profile of the user." of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="cr672_PersonalWebsiteURL" display-name-key="Personal Website" description-key="The website URL of the user." of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="cr672_AdditionalNotes" display-name-key="Additional Notes" description-key="User additional notes." of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="cr672_ApplicationScore" display-name-key="Application Score" description-key="The application score of the user." of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="cr672_CurrentEmployer" display-name-key="Current Employer" description-key="The current employer of the user." of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="cr672_JobTittle" display-name-key="Job Tittle" description-key="The job title of the user." of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="cr672_Reference1Contact" display-name-key="Reference 1 Contact" description-key="The Reference 1 Contact of the user." of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="cr672_Reference1Name" display-name-key="Reference 1 Name" description-key="The Reference 1 Name of the user." of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="cr672_GraduationYear" display-name-key="Graduation Year" description-key="The Graduation Year of the user." of-type="SingleLine.Text" usage="bound" required="true" />
+    <!--
+      Property node's of-type attribute can be of-type-group attribute.
+      Example:
+      <type-group name="numbers">
+        <type>Whole.None</type>
+        <type>Currency</type>
+        <type>FP</type>
+        <type>Decimal</type>
+      </type-group>
+      <property name="sampleProperty" display-name-key="Property_Display_Key" description-key="Property_Desc_Key" of-type-group="numbers" usage="bound" required="true" />
+    -->
+    <resources>
+      <code path="index.ts" order="1"/>
+      <css path="css/formProgressBar.css" order="1" />
+      <!-- UNCOMMENT TO ADD MORE RESOURCES
+      
+      <resx path="strings/formProgressBar.1033.resx" version="1.0.0" />
+      -->
+    </resources>
+    <!-- UNCOMMENT TO ENABLE THE SPECIFIED API
+    <feature-usage>
+      <uses-feature name="Device.captureAudio" required="true" />
+      <uses-feature name="Device.captureImage" required="true" />
+      <uses-feature name="Device.captureVideo" required="true" />
+      <uses-feature name="Device.getBarcodeValue" required="true" />
+      <uses-feature name="Device.getCurrentPosition" required="true" />
+      <uses-feature name="Device.pickFile" required="true" />
+      <uses-feature name="Utility" required="true" />
+      <uses-feature name="WebAPI" required="true" />
+    </feature-usage>
+    -->
+  </control>
+</manifest>
